@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>¿Quieres ser mi San Valentín, pollo sprunki? 💘</title>
+  <style>
+    :root{
+      --bg1:#0f1020;
+      --bg2:#2b1247;
+      --card:rgba(255,255,255,.08);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.72);
+      --yes:#ff4d7d;
+      --yes2:#ff8fb3;
+      --no:#ffffff22;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      min-height:100svh;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(900px 600px at 20% 10%, #ff4d7d22, transparent 55%),
+        radial-gradient(900px 600px at 80% 30%, #b35cff22, transparent 60%),
+        radial-gradient(900px 700px at 50% 90%, #ffd16618, transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      padding: 18px;
+      overflow-x:hidden;
+    }
+    .card{
+      width:min(620px, 100%);
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 32px 26px;
+      backdrop-filter: blur(12px);
+      position: relative;
+      animation: fadeIn .6s ease;
+    }
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateY(20px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.14);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    h1{
+      margin: 16px 0 8px;
+      font-size: clamp(28px, 4.8vw, 44px);
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      font-weight: 800;
+    }
+    p{
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .hearts{
+      font-size: 32px;
+      margin-top: 8px;
+      opacity:.9;
+      user-select:none;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse{
+      0%, 100%{transform:scale(1)}
+      50%{transform:scale(1.08)}
+    }
+    .row{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 12px;
+      align-items:center;
+      margin-top: 20px;
+      position: relative;
+      min-height: 54px;
+    }
+    button{
+      border:0;
+      border-radius: 14px;
+      padding: 14px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor:pointer;
+      transition: all .2s ease;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:active{ transform: scale(.96) }
+    .yes{
+      background: linear-gradient(135deg, var(--yes), var(--yes2));
+      color: #240010;
+      box-shadow: 0 14px 34px rgba(255,77,125,.3);
+      flex: 1;
+      min-width: 140px;
+    }
+    .yes:hover{ 
+      filter: brightness(1.08);
+      box-shadow: 0 18px 40px rgba(255,77,125,.4);
+      transform: translateY(-2px);
+    }
+    .no{
+      background: var(--no);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.16);
+      position: absolute;
+      transition: all .15s ease;
+    }
+    .no:hover{
+      background: rgba(255,255,255,.12);
+    }
+    .footer{
+      margin-top: 24px;
+      font-size: 13px;
+      color: rgba(255,255,255,.5);
+      text-align: center;
+    }
+    .modal{
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: rgba(0,0,0,.65);
+      backdrop-filter: blur(8px);
+      padding: 18px;
+      z-index: 100;
+      animation: modalFade .3s ease;
+    }
+    @keyframes modalFade{
+      from{opacity:0}
+      to{opacity:1}
+    }
+    .modal.open{ display:grid; }
+    .modalCard{
+      width:min(560px,100%);
+      background: linear-gradient(135deg, rgba(40, 20, 60, .95), rgba(60, 20, 80, .95));
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.6);
+      text-align: center;
+      animation: modalSlide .4s ease;
+      position: relative;
+    }
+    @keyframes modalSlide{
+      from{opacity:0;transform:scale(.9) translateY(30px)}
+      to{opacity:1;transform:scale(1) translateY(0)}
+    }
+    .modalCard h2{
+      font-size: clamp(32px, 5vw, 48px);
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+    .modalCard p{
+      font-size: 18px;
+      margin-bottom: 24px;
+      color: var(--muted);
+    }
+    .confetti{
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: var(--yes);
+      position: absolute;
+      animation: confettiFall 3s ease-out forwards;
+    }
+    @keyframes confettiFall{
+      to{
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    .emoji-big{
+      font-size: 80px;
+      margin: 20px 0;
+      display: block;
+      animation: bounce 1s ease infinite;
+    }
+    @keyframes bounce{
+      0%, 100%{transform:translateY(0)}
+      50%{transform:translateY(-10px)}
+    }
+    @media (max-width: 480px){
+      .card{padding: 24px 20px}
+      h1{font-size: 32px}
+      .yes{min-width: 100px; padding: 12px 20px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">
+      <span>💌</span>
+      <span>Pregunta especial</span>
+    </div>
+    
+    <h1>¿Quieres ser mi San Valentín, pollo sprunki? 💘</h1>
+    
+    <p>
+      He estado pensando mucho en esto... y creo que serías la persona perfecta 
+      para pasar este día especial conmigo. ¿Qué dices?
+    </p>
+    
+    <div class="hearts">❤️ 💕 💖 💗 💓</div>
+    
+    <div class="row">
+      <button class="yes" onclick="handleYes()">
+        ¡Sí, acepto! 💝
+      </button>
+      <button class="no" id="noBtn" onclick="handleNo()">
+        No, gracias
+      </button>
+    </div>
+    
+    <div class="footer">
+      Hecho con mucho ❤️ para alguien especial
+    </div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modalCard">
+      <span class="emoji-big">🎉</span>
+      <h2>¡Sí dijiste que sí! 💖</h2>
+      <p>
+        Te amo mucho mi amor, bello, hermoso, precioso 🥰
+      </p>
+      <button class="yes" onclick="location.reload()" style="margin-top:12px">
+        Celebrar de nuevo 🎊
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let noClickCount = 0;
+    const noBtn = document.getElementById('noBtn');
+    const modal = document.getElementById('modal');
+
+    function getRandomPosition() {
+      const card = document.querySelector('.card');
+      const cardRect = card.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      
+      const maxX = cardRect.width - btnRect.width - 40;
+      const maxY = cardRect.height - btnRect.height - 40;
+      
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+      
+      return { x: randomX, y: randomY };
+    }
+
+    function handleNo() {
+      noClickCount++;
+      
+      const messages = [
+        "¿Estás seguro/a? 🥺",
+        "Piénsalo mejor... 💔",
+        "¡Vamos, di que sí! 😊",
+        "No me hagas esto 😢",
+        "¡Una oportunidad más! 💕"
+      ];
+      
+      if (noClickCount < 5) {
+        const pos = getRandomPosition();
+        noBtn.style.left = pos.x + 'px';
+        noBtn.style.top = pos.y + 'px';
+        noBtn.textContent = messages[noClickCount - 1] || "No, gracias";
+      } else {
+        // Después de 5 intentos, el botón desaparece
+        noBtn.style.display = 'none';
+        alert('Ok ok, el botón de "No" ha desaparecido. Parece que el destino ha decidido... 😏💕');
+      }
+    }
+
+    function createConfetti() {
+      const colors = ['#ff4d7d', '#ff8fb3', '#b35cff', '#ffd166', '#fff'];
+      for (let i = 0; i < 100; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.style.left = Math.random() * 100 + 'vw';
+          confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.animationDelay = Math.random() * 0.5 + 's';
+          confetti.style.width = Math.random() * 8 + 4 + 'px';
+          confetti.style.height = confetti.style.width;
+          document.body.appendChild(confetti);
+          
+          setTimeout(() => confetti.remove(), 3000);
+        }, i * 20);
+      }
+    }
+
+    function handleYes() {
+      createConfetti();
+      modal.classList.add('open');
+    }
+
+    // Cerrar modal al hacer click fuera
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
